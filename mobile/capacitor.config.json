@@ -1,0 +1,8 @@
+{
+  "appId": "com.tendtogether.app",
+  "appName": "TendTogether",
+  "webDir": "www",
+  "server": { "url": "https://carecircle-production-7858d978.up.railway.app", "errorPath": "offline.html" },
+  "ios": { "appendUserAgent": "TendTogetherApp/1.0", "contentInset": "never", "backgroundColor": "#2340c4", "limitsNavigationsToAppBoundDomains": false },
+  "plugins": { "PushNotifications": { "presentationOptions": ["banner", "sound"] }, "SystemBars": { "style": "DARK" } }
+}

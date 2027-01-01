@@ -80,3 +80,6 @@ ALTER TABLE visits ALTER COLUMN seen_at SET DEFAULT now();
 -- Front page visitors. The code is scrambled with a random salt that is erased after the day ends, so it can't be traced back.
 CREATE TABLE IF NOT EXISTS front_views (day date DEFAULT current_date, visitor text, PRIMARY KEY (day, visitor));
 CREATE TABLE IF NOT EXISTS view_salts (day date PRIMARY KEY DEFAULT current_date, salt text NOT NULL);
+
+-- Nightly backups that were saved and read back successfully.
+CREATE TABLE IF NOT EXISTS backups (name text PRIMARY KEY, made_at timestamptz NOT NULL, bytes int NOT NULL);

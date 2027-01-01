@@ -5,6 +5,6 @@ export async function reset(url: string) {
   const db = new pg.Client({ connectionString: url });
   await db.connect();
   await db.query(await readFile("db/schema.sql", "utf8"));
-  await db.query("TRUNCATE users, attempts, front_views, view_salts CASCADE");
+  await db.query("TRUNCATE users, attempts, front_views, view_salts, backups CASCADE");
   await db.end();
 }

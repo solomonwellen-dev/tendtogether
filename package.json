@@ -14,6 +14,7 @@
     "alert-keys": "web-push generate-vapid-keys",
     "reset-password": "node --env-file-if-exists=.env scripts/reset-password.mjs",
     "reports": "node --env-file-if-exists=.env scripts/reports.mjs",
+    "backups": "node --env-file-if-exists=.env scripts/backups.mjs",
     "metrics": "node --env-file-if-exists=.env scripts/metrics.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
@@ -25,6 +26,7 @@
     "@capacitor/push-notifications": "^9.0.3",
     "@capacitor/share": "^9.0.3",
     "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "aws4fetch": "^1.0.20",
     "luxon": "^3.7.2",
     "next": "^16.5.3",
     "pg": "^8.23.1",

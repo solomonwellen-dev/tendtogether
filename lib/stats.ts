@@ -2,6 +2,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { clientIp } from "./auth";
+import { backupsOn } from "./backup";
 import { q } from "./db";
 
 const COOKIE = "stats_pass";
@@ -35,7 +36,7 @@ export type Day = { day: string; visitors: number; signups: number; active: numb
 /** Totals only. Never reads tasks, notes, medicines or names. */
 export async function getStats() {
   const [[now], days] = await Promise.all([
-    q<{ online: number; people: number; families: number; shared: number; week: number; old: number; back: number; reports: number }>(`SELECT
+    q<{ online: number; people: number; families: number; shared: number; week: number; old: number; back: number; reports: number; backup: number | null }>(`SELECT
       (SELECT count(DISTINCT user_id)::int FROM visits WHERE seen_at > now() - interval '3 minutes') AS online,
       (SELECT count(*)::int FROM users) AS people,
       (SELECT count(*)::int FROM circles) AS families,
@@ -43,12 +44,13 @@ export async function getStats() {
       (SELECT count(DISTINCT user_id)::int FROM visits WHERE day > current_date - 7) AS week,
       (SELECT count(*)::int FROM users WHERE created_at::date <= current_date - 7) AS old,
       (SELECT count(*)::int FROM users u WHERE EXISTS (SELECT 1 FROM visits v WHERE v.user_id=u.id AND v.day >= u.created_at::date + 7)) AS back,
-      (SELECT count(*)::int FROM reports WHERE handled_at IS NULL) AS reports`),
+      (SELECT count(*)::int FROM reports WHERE handled_at IS NULL) AS reports,
+      (SELECT (extract(epoch FROM now() - max(made_at)) / 3600)::int FROM backups) AS backup`),
     q<Day>(`SELECT d::date::text AS day,
       (SELECT count(*)::int FROM front_views WHERE day=d::date) AS visitors,
       (SELECT count(*)::int FROM users WHERE created_at::date=d::date) AS signups,
       (SELECT count(*)::int FROM visits WHERE day=d::date) AS active
       FROM generate_series(current_date - 6, current_date, interval '1 day') d ORDER BY d DESC`),
   ]);
-  return { ...now, days };
+  return { ...now, days, backupsOn: backupsOn() };
 }

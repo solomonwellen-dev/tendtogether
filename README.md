@@ -38,6 +38,9 @@ People can report notes and each other. `npm run reports` lists what's waiting a
 
 ## Looking after it
 - `npm run reset-password -- person@example.com`: new password for someone locked out
+- **Nightly backups** run inside the app once the `BACKUP_` values are set: one locked copy a day, soon after 09:00 UTC, kept for 14 days. Each is read back after saving. `/stats` shows when the last one was made.
+  `npm run backups` lists them, `npm run backups -- check` opens the newest and counts what's inside, and `npm run backups -- restore <name>` puts one into a new, empty database.
+  Keep a copy of `BACKUP_KEY` somewhere safe: nothing can open a backup without it. After a restore, delete again any account or circle erased since that backup was made. Logins aren't saved, so everyone logs in again.
 - `npm run metrics`: signups, circles with two or more people, people back after 7 days, paying circles
 - `npm test`: alert timing. `npm run build && npm run test:e2e`: whole-family flows in a browser. Both wipe databases whose names end in `_test`.
 
